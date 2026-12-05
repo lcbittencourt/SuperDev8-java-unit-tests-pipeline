@@ -17,4 +17,11 @@ public class CalculadoraPedidoTest {
         // Assert: Verificar o resultado do cenário de teste
         assertEquals(30.00, subtotal, 0.001);
     }
+
+    @Test
+    void deveCalcularSubtotalQuandoPrecoDozeCinquentaQuantidadeTres(){
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double subtotal = calculadora.calcularSubTotal(12.50, 3);
+        assertEquals(37.50, subtotal, 0.001);
+    }
 }

@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Clonar o projeto
-        uses: actions/chekout@v7
+        uses: actions/checkout@v7
 # git add .
 # git commit -m "fix: ajustado a workflow adicionado trigger"
 #git push origin fix/workflows

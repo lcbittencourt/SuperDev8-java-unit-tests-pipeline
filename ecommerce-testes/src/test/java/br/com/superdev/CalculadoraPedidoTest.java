@@ -51,4 +51,60 @@ public class CalculadoraPedidoTest {
         double desconto = calculadora.calcularDesconto(80, 20);
         assertEquals(16, desconto, 0.001);
     }
+
+    @Test
+    void deveCalcularDezPorCentoEmTresUnidades(){
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double resultado = calculadora.calcularValorFinal(10.00, 3, 10);
+        assertEquals(27.00, resultado, 0.001);
+    }
+
+    @Test
+    void deveCalcularVinteECincoPorCentoEmQuatroUnidades(){
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double resultado = calculadora.calcularValorFinal(25.00, 4, 25);
+        assertEquals(75.00, resultado, 0.001);
+    }
+
+    @Test
+    void quantidadeOitoNaoDeveReceberBonusPorVolume(){
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double resultado = calculadora.calcularValorFinal(12.50, 8, 15);
+        assertEquals(85.00, resultado, 0.001);
+    }
+
+    @Test
+    void noveUnidadesNaoDevemReceberBonusPorVolume(){
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double resultado = calculadora.calcularValorFinal(10.00, 9, 10);
+        assertEquals(81.00, resultado, 0.001);
+    }
+
+    @Test
+    void dezUnidadesDevemReceberBonusPorVolume(){
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double resultado = calculadora.calcularValorFinal(10.00, 10, 10);
+        assertEquals(85.00, resultado, 0.001);
+    }
+
+    @Test
+    void descontoDeCinquentaPorCentoDeveSerAplicado(){
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double resultado = calculadora.calcularValorFinal(20.00, 5, 50);
+        assertEquals(50.00, resultado, 0.001);
+    }
+
+    @Test
+    void descontoAcimaDeCinquentaPorCentoDeveSerLimitado() {
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double resultado = calculadora.calcularValorFinal(20.00, 5, 60);
+        assertEquals(50.00, resultado, 0.001);
+    }
+
+    @Test
+    void bonusPorVolumeDeveSerLimitadoPeloTetoDeCinquentaPorCento(){
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double resultado = calculadora.calcularValorFinal(10.00, 10, 48);
+        assertEquals(50.00, resultado, 0.001);
+    }
 }

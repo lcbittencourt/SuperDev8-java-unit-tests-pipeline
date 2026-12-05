@@ -37,4 +37,18 @@ public class CalculadoraPedidoTest {
         double desconto = calculadora.calcularDesconto(50, 10);
         assertEquals(5, desconto, 0.001);
     }
+
+    @Test
+    void deveCalcularDescontoQuinzeParaSessenta(){
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double desconto = calculadora.calcularDesconto(60, 15);
+        assertEquals(9, desconto, 0.001);
+    }
+
+    @Test
+    void deveCalcularDescontoVinteParaOitenta(){
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double desconto = calculadora.calcularDesconto(80, 20);
+        assertEquals(16, desconto, 0.001);
+    }
 }

@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class CalculadoraPedidoTest {
     @Test
-    void deveCalcularSubtotalQuandoPecoDezEQuantidadeTres(){
+    void deveCalcularSubtotalQuandoPrecoDezEQuantidadeTres(){
         // O que são os 3 AAA dos testes?
         // Arrange: Preparar e organizar o cenario de teste
         CalculadoraPedido calculadora = new CalculadoraPedido();
@@ -23,5 +23,18 @@ public class CalculadoraPedidoTest {
         CalculadoraPedido calculadora = new CalculadoraPedido();
         double subtotal = calculadora.calcularSubTotal(12.50, 3);
         assertEquals(37.50, subtotal, 0.001);
+    }
+
+    /*
+    * Criar 3 cenários de teste para calcularDesconto (fazer commit e push)
+    * Criar calculadoraValorFinal
+    *
+     */
+
+    @Test
+    void deveCalcularDescontoDezParaCinquenta(){
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double desconto = calculadora.calcularDesconto(50, 10);
+        assertEquals(5, desconto, 0.001);
     }
 }

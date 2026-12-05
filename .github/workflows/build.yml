@@ -1,0 +1,9 @@
+name: Build Java
+
+jobs:
+  build-aplicacao:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar o projeto
+        uses: actions/chekout@v7
+
